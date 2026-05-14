@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Georgia";
+  --font-sans: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  background: #041126;
+  color: #ffffff;
+  font-family: var(--font-sans);
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-white outline-none transition placeholder:text-blue-100/40 focus:border-oudex-gold focus:bg-white/[0.14];
+  }
+
+  .field option {
+    color: #08111f;
+  }
+
+  .tier-tile {
+    @apply flex min-h-36 flex-col justify-between rounded-3xl border p-5 text-left backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:rotate-1 hover:shadow-glow;
+    transform-style: preserve-3d;
+  }
+
+  .tier-tile span {
+    @apply font-display text-3xl font-bold;
+  }
+
+  .tier-tile small {
+    @apply text-sm opacity-70;
+  }
+
+  .product-scroll {
+    display: grid;
+    grid-auto-columns: minmax(250px, 315px);
+    grid-auto-flow: column;
+    gap: 18px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    padding: 8px 0 22px;
+    scroll-snap-type: inline mandatory;
+    scrollbar-color: #f7bd36 rgba(255, 255, 255, 0.09);
+  }
+
+  .product-card {
+    @apply relative overflow-hidden rounded-3xl border border-white/[0.12] bg-white/[0.08] shadow-blueglass backdrop-blur-xl;
+    min-height: 520px;
+    scroll-snap-align: start;
+    transform: perspective(1100px) rotateY(0deg) translateZ(0);
+    transition: transform 420ms ease, border-color 420ms ease, background 420ms ease;
+  }
+
+  .product-card:hover {
+    border-color: rgba(247, 189, 54, 0.55);
+    background: rgba(255, 255, 255, 0.12);
+    transform: perspective(1100px) rotateY(-4deg) translateY(-8px);
+  }
+
+  .product-image {
+    @apply relative h-64 overflow-hidden;
+  }
+
+  .product-image img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transform: scale(1.02);
+    transition: transform 700ms ease, filter 700ms ease;
+  }
+
+  .product-card:hover .product-image img {
+    filter: saturate(1.16) contrast(1.05);
+    transform: scale(1.12);
+  }
+
+  .knowledge-card {
+    @apply rounded-3xl border border-white/[0.12] bg-white/[0.08] p-5 backdrop-blur-xl transition hover:-translate-y-1 hover:border-oudex-gold/60;
+  }
+
+  .knowledge-card h3 {
+    @apply font-display text-2xl font-bold text-oudex-gold;
+  }
+
+  .knowledge-card p {
+    @apply mt-2 text-sm leading-6 text-blue-50/70;
+  }
+
+  .ritual-panel {
+    @apply min-h-72 rounded-[2rem] border border-white/[0.12] bg-white/[0.08] p-6 backdrop-blur-xl transition duration-500 hover:-translate-y-2 hover:bg-white/[0.12];
+    transform: perspective(1000px) rotateX(0deg);
+  }
+
+  .ritual-panel:hover {
+    transform: perspective(1000px) rotateX(4deg) translateY(-8px);
+  }
+
+  .ritual-panel span {
+    @apply text-sm font-bold text-oudex-gold;
+  }
+
+  .ritual-panel h3 {
+    @apply mt-10 font-display text-4xl font-bold;
+  }
+
+  .ritual-panel p {
+    @apply mt-4 text-blue-50/70;
+  }
+}
+
+.scene-3d {
+  perspective: 1200px;
+}
+
+.bottle-card {
+  position: absolute;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 28px 90px rgba(3, 18, 47, 0.45);
+  transform-style: preserve-3d;
+  backdrop-filter: blur(18px);
+}
+
+.bottle-card img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  opacity: 0.82;
+}
+
+.bottle-card span {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  right: 18px;
+  border-radius: 999px;
+  background: rgba(4, 17, 38, 0.76);
+  color: #f7bd36;
+  font-weight: 800;
+  padding: 10px 14px;
+}
+
+.bottle-card-one {
+  height: 420px;
+  left: 6%;
+  top: 8%;
+  width: 58%;
+  animation: floatOne 7s ease-in-out infinite;
+  transform: rotateY(-18deg) rotateX(5deg) rotateZ(-3deg);
+}
+
+.bottle-card-two {
+  height: 330px;
+  right: 0;
+  top: 19%;
+  width: 48%;
+  animation: floatTwo 8s ease-in-out infinite;
+  transform: rotateY(20deg) rotateX(-4deg) rotateZ(5deg);
+}
+
+@keyframes floatOne {
+  0%,
+  100% {
+    transform: rotateY(-18deg) rotateX(5deg) rotateZ(-3deg) translateY(0);
+  }
+  50% {
+    transform: rotateY(-12deg) rotateX(8deg) rotateZ(-1deg) translateY(-18px);
+  }
+}
+
+@keyframes floatTwo {
+  0%,
+  100% {
+    transform: rotateY(20deg) rotateX(-4deg) rotateZ(5deg) translateY(0);
+  }
+  50% {
+    transform: rotateY(14deg) rotateX(-2deg) rotateZ(3deg) translateY(16px);
+  }
+}
+
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 74px;
+  }
+
+  .scene-3d {
+    min-height: 430px;
+  }
+
+  .bottle-card-one {
+    height: 320px;
+    left: 0;
+    width: 68%;
+  }
+
+  .bottle-card-two {
+    height: 260px;
+    top: 22%;
+    width: 56%;
+  }
+
+  .product-scroll {
+    grid-auto-columns: minmax(245px, 82vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
