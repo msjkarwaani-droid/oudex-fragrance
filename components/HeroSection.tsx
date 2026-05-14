@@ -26,9 +26,6 @@ export function HeroSection({ brandName, products, onOrderOpen }: HeroSectionPro
             <a className="rounded-full bg-oudex-gold px-6 py-3 font-bold text-oudex-navy shadow-glow transition hover:-translate-y-1 hover:bg-yellow-300" href="#products">
               Explore products
             </a>
-            <button className="rounded-full border border-white/20 px-6 py-3 font-bold text-white transition hover:-translate-y-1 hover:border-oudex-red hover:bg-oudex-red/20" onClick={onOrderOpen} type="button">
-              COD order form
-            </button>
           </div>
         </div>
         <div className="scene-3d relative min-h-[520px]">
